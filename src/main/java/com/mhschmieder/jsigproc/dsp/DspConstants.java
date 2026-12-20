@@ -1,7 +1,7 @@
 /*
  * MIT License
  *
- * Copyright (c) 2020, 2026 Mark Schmieder. All rights reserved.
+ * Copyright (c) 2020, 2027 Mark Schmieder. All rights reserved.
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -39,12 +39,11 @@ public class DspConstants {
      * Many digital filter algorithms are based on ratios of sampling
      * frequency.
      */
-    public static final double DEFAULT_SAMPLING_FREQUENCY_HZ = 96000.0d;
+    public static final double DEFAULT_SAMPLING_FREQUENCY_HZ = 96_000.0d;
 
     /**
-     * The default constructor is disabled, as this is a static constants
-     * class.
+     * The default constructor is disabled, as this is a static constants class.
      */
-    public DspConstants() {
+    private DspConstants() {
     }
 }
