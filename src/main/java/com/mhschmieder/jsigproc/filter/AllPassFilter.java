@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.jsigproc.filter;
 
-import com.mhschmieder.jmath.util.MathConstants;
+import com.mhschmieder.jmath.util.XPrecision;
 import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
 import com.mhschmieder.jsigproc.dsp.DigitalFilterUtilities;
 import org.hipparchus.complex.Complex;
@@ -162,7 +162,7 @@ public final class AllPassFilter extends DigitalFilter {
 
         // If f == 0 we have divisions by 0 and therefore NaNs. Avoid it.
         final double fAdjusted
-                = StrictMath.max( f, MathConstants.EPSILON_SMALL );
+                = StrictMath.max( f, XPrecision.EPSILON_SMALL );
 
         final Complex z = DigitalFilterUtilities.convertFrequencyToZDomain(
                 fAdjusted,

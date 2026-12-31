@@ -30,7 +30,9 @@
  */
 package com.mhschmieder.jsigproc.filter;
 
-import com.mhschmieder.jmath.util.MathConstants;
+import com.mhschmieder.jmath.util.Trigonometry;
+import com.mhschmieder.jmath.util.XMath;
+import com.mhschmieder.jmath.util.XPrecision;
 import com.mhschmieder.jsigproc.dsp.DigitalFilterUtilities;
 import org.hipparchus.complex.Complex;
 
@@ -62,7 +64,7 @@ public class HighLowPassFilter extends DigitalFilter {
     //  redundantly re-derive these constants inside tight computational loops
     //  that get refreshed frequently during GUI syncing operations as well.
     protected static final double BUTTERWORTH_4_E = 2.0d * StrictMath.cos(
-            MathConstants.THREE_PI / 8.0d );
+            Trigonometry.THREE_PI / 8.0d );
     protected static final double BUTTERWORTH_4_K = 2.0d * StrictMath.cos(
             StrictMath.PI / 8.0d );
     protected static final double BUTTERWORTH_5_E = 2.0d * StrictMath.cos(
@@ -70,23 +72,23 @@ public class HighLowPassFilter extends DigitalFilter {
     protected static final double BUTTERWORTH_5_K = 2.0d * StrictMath.cos(
             StrictMath.TAU / 5.0d );
     protected static final double BUTTERWORTH_6_E = 2.0d * StrictMath.cos(
-            MathConstants.FIVE_PI / 12.0d );
+            Trigonometry.FIVE_PI / 12.0d );
     protected static final double BUTTERWORTH_6_K = 2.0d * StrictMath.cos(
-            MathConstants.FIVE_PI / 12.0d );
+            Trigonometry.FIVE_PI / 12.0d );
     protected static final double BUTTERWORTH_6_Q = 2.0d * StrictMath.cos(
-            MathConstants.THREE_PI / 12.0d );
+            Trigonometry.THREE_PI / 12.0d );
     protected static final double BUTTERWORTH_7_E = 2.0d * StrictMath.cos(
-            MathConstants.THREE_PI / 7.0d );
+            Trigonometry.THREE_PI / 7.0d );
     protected static final double BUTTERWORTH_7_K = 2.0d * StrictMath.cos(
             StrictMath.TAU / 7.0d );
     protected static final double BUTTERWORTH_7_Q = 2.0d * StrictMath.cos(
             StrictMath.PI / 7.0d );
     protected static final double BUTTERWORTH_8_E = 2.0d * StrictMath.cos(
-            MathConstants.SEVEN_PI / 16.0d );
+            Trigonometry.SEVEN_PI / 16.0d );
     protected static final double BUTTERWORTH_8_K = 2.0d * StrictMath.cos(
-            MathConstants.FIVE_PI / 16.0d );
+            Trigonometry.FIVE_PI / 16.0d );
     protected static final double BUTTERWORTH_8_Q = 2.0d * StrictMath.cos(
-            MathConstants.THREE_PI / 16.0d );
+            Trigonometry.THREE_PI / 16.0d );
     protected static final double BUTTERWORTH_8_W = 2.0d * StrictMath.cos(
             StrictMath.PI / 16.0d );
 
@@ -291,7 +293,7 @@ public class HighLowPassFilter extends DigitalFilter {
                 b = 0.0d;
                 c = 0.0d;
                 d = 1.0d;
-                e = MathConstants.SQRT_TWO;
+                e = XMath.SQRT_TWO;
                 f = 1.0d;
 
                 g = 0.0d;
@@ -531,14 +533,14 @@ public class HighLowPassFilter extends DigitalFilter {
                 b = 0.0d;
                 c = 0.0d;
                 d = 1.0d;
-                e = MathConstants.SQRT_TWO;
+                e = XMath.SQRT_TWO;
                 f = 1.0d;
 
                 g = 1.0d;
                 h = 0.0d;
                 i = 0.0d;
                 j = 1.0d;
-                k = MathConstants.SQRT_TWO;
+                k = XMath.SQRT_TWO;
                 l = 1.0d;
 
                 m = 0.0d;
@@ -631,7 +633,7 @@ public class HighLowPassFilter extends DigitalFilter {
                 b = 0.0d;
                 c = 1.0d;
                 d = 1.0d;
-                e = MathConstants.SQRT_TWO;
+                e = XMath.SQRT_TWO;
                 f = 1.0d;
 
                 g = 0.0d;
@@ -871,14 +873,14 @@ public class HighLowPassFilter extends DigitalFilter {
                 b = 0.0d;
                 c = 1.0d;
                 d = 1.0d;
-                e = MathConstants.SQRT_TWO;
+                e = XMath.SQRT_TWO;
                 f = 1.0d;
 
                 g = 0.0d;
                 h = 0.0d;
                 i = 1.0d;
                 j = 1.0d;
-                k = MathConstants.SQRT_TWO;
+                k = XMath.SQRT_TWO;
                 l = 1.0d;
 
                 m = 0.0d;
@@ -1033,7 +1035,7 @@ public class HighLowPassFilter extends DigitalFilter {
         }
 
         // If f == 0 we have divisions by 0 and therefore NaNs. Avoid it.
-        final double fAdjusted = StrictMath.max( f, MathConstants.EPSILON_SMALL );
+        final double fAdjusted = StrictMath.max( f, XPrecision.EPSILON_SMALL );
 
         // Switch from the analog to digital domain for the main calculations.
         //
