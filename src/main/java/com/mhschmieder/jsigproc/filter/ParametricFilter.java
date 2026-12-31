@@ -119,7 +119,7 @@ public final class ParametricFilter extends DigitalFilter {
         _g
                 = new Complex( FrequencySignalUtilities.getVoltageRatio(
                 StrictMath.abs( c ) ), 0.0d );
-        _invertH = ( c < 0f );
+        _invertH = ( c < 0.0d );
 
         // Update the equation parameters any time the base values change.
         calculateEqCoefficients();
