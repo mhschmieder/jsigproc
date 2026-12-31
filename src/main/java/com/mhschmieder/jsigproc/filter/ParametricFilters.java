@@ -32,7 +32,6 @@ package com.mhschmieder.jsigproc.filter;
 
 import com.mhschmieder.jcommons.lang.NumberUtilities;
 import org.apache.commons.math3.complex.Complex;
-import org.apache.commons.math3.util.FastMath;
 
 public class ParametricFilters implements AcousticalFilter {
 
@@ -75,7 +74,7 @@ public class ParametricFilters implements AcousticalFilter {
         // Set the array to be copies of the source array, if present.
         if ( parametricFilters != null ) {
             final int numberOfFiltersToCopy
-                    = FastMath.min( parametricFilters.length,
+                    = StrictMath.min( parametricFilters.length,
                                     _numberOfFilters );
             for ( int filterIndex = 0;
                   filterIndex < numberOfFiltersToCopy;
@@ -86,7 +85,7 @@ public class ParametricFilters implements AcousticalFilter {
         }
         else if ( centerFrequencies != null ) {
             final int numberOfFiltersToSet
-                    = FastMath.min( centerFrequencies.length,
+                    = StrictMath.min( centerFrequencies.length,
                                     _numberOfFilters );
             for ( int filterIndex = 0;
                   filterIndex < numberOfFiltersToSet;

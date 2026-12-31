@@ -31,9 +31,8 @@
 package com.mhschmieder.jsigproc.dsp;
 
 import com.mhschmieder.jcommons.lang.NumberUtilities;
-import com.mhschmieder.jmath.MathConstants;
+import com.mhschmieder.jmath.util.MathConstants;
 import org.apache.commons.math3.complex.Complex;
-import org.apache.commons.math3.util.FastMath;
 
 /**
  * General utilities for working with frequency signals in the digital domain.
@@ -58,8 +57,8 @@ public class DigitalFilterUtilities {
         // Theta is the angle to the pole frequency, in the z-plane.
         final double poleAngleRadians = getPoleAngleRadians( poleFrequencyHz,
                                                              samplingFrequencyHz );
-        return new Complex( FastMath.cos( poleAngleRadians ),
-                            FastMath.sin( poleAngleRadians ) );
+        return new Complex( StrictMath.cos( poleAngleRadians ),
+                            StrictMath.sin( poleAngleRadians ) );
     }
 
     // Get the angle to the pole (radians), in the z-plane.
@@ -80,8 +79,8 @@ public class DigitalFilterUtilities {
         // sections (including pre-warping). It includes all twenty-four
         // coefficients (three paired coefficients per biquad section).
         final double eQOmega = w;
-        final double eQSin = FastMath.sin( eQOmega );
-        final double eQCos = FastMath.cos( eQOmega );
+        final double eQSin = StrictMath.sin( eQOmega );
+        final double eQCos = StrictMath.cos( eQOmega );
         final double oneMinusCos = 1.0d - eQCos;
         final double onePlusCos = 1.0d + eQCos;
 
@@ -234,7 +233,7 @@ public class DigitalFilterUtilities {
     // Get the filter slope dB to filter slope order mapping (relevant to
     // Butterworth-based filters; including Linkwitz-Riley filters).
     public static short getButterworthFilterSlopeOrder( final int butterworthFilterSlopeDb ) {
-        return ( short ) FastMath.floor( butterworthFilterSlopeDb
+        return ( short ) StrictMath.floor( butterworthFilterSlopeDb
                                          / BUTTERWORTH_DB_TO_FILTER_ORDER_RATIO );
     }
 

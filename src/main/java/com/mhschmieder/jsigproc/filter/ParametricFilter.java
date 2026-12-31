@@ -30,12 +30,11 @@
  */
 package com.mhschmieder.jsigproc.filter;
 
-import com.mhschmieder.jmath.MathConstants;
-import com.mhschmieder.jmath.MathUtilities;
+import com.mhschmieder.jmath.util.MathConstants;
+import com.mhschmieder.jmath.util.MathUtilities;
 import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
 import com.mhschmieder.jsigproc.dsp.DigitalFilterUtilities;
 import org.apache.commons.math3.complex.Complex;
-import org.apache.commons.math3.util.FastMath;
 
 // This class models a generic Parametric Filter (cf. Robert Bristow-Johnson's
 // BiquadFilterCoefficients.rtf for details on formulae and coefficients).
@@ -119,7 +118,7 @@ public final class ParametricFilter extends DigitalFilter {
                           0.0d );
         _g
                 = new Complex( FrequencySignalUtilities.getVoltageRatio(
-                FastMath.abs( c ) ), 0.0d );
+                StrictMath.abs( c ) ), 0.0d );
         _invertH = ( c < 0f );
 
         // Update the equation parameters any time the base values change.
@@ -136,7 +135,7 @@ public final class ParametricFilter extends DigitalFilter {
         final double Q = _q.getReal();
         final double W = _w.getReal();
 
-        final double P = W / FastMath.tan( 0.5d * theta );
+        final double P = W / StrictMath.tan( 0.5d * theta );
 
         final double P2Q = P * P * Q;
         final double GPW = G * P * W;
@@ -228,7 +227,8 @@ public final class ParametricFilter extends DigitalFilter {
         Complex h = Complex.ONE;
 
         // If f == 0 we have divisions by 0 and therefore NaNs. Avoid it.
-        final double fAdjusted = FastMath.max( f, MathConstants.EPSILON_SMALL );
+        final double fAdjusted
+                = StrictMath.max( f, MathConstants.EPSILON_SMALL );
 
         final Complex z = DigitalFilterUtilities.convertFrequencyToZDomain(
                 fAdjusted,
@@ -332,7 +332,7 @@ public final class ParametricFilter extends DigitalFilter {
         _c = c;
         _g
                 = new Complex( FrequencySignalUtilities.getVoltageRatio(
-                FastMath.abs( c ) ), 0.0d );
+                StrictMath.abs( c ) ), 0.0d );
         _invertH = ( c < 0.0d );
 
         // Update the equation parameters any time the base values change.

@@ -30,11 +30,10 @@
  */
 package com.mhschmieder.jsigproc.filter;
 
-import com.mhschmieder.jmath.MathConstants;
-import com.mhschmieder.jmath.MathUtilities;
+import com.mhschmieder.jmath.util.MathConstants;
+import com.mhschmieder.jmath.util.MathUtilities;
 import com.mhschmieder.jsigproc.dsp.DigitalFilterUtilities;
 import org.apache.commons.math3.complex.Complex;
-import org.apache.commons.math3.util.FastMath;
 
 // This class models a custom High/Low Pass Filter (cf. Robert Bristow-Johnson's
 // BiquadFilterCoefficients.rtf for details on formulae and coefficients).
@@ -60,34 +59,34 @@ public class HighLowPassFilter extends DigitalFilter {
     // NOTE: These are pre-computed and cached, as it is expensive to
     //  redundantly re-derive these constants inside tight computational loops
     //  that get refreshed frequently during GUI syncing operations as well.
-    protected static final double BUTTERWORTH_4_E = 2.0d * FastMath.cos(
+    protected static final double BUTTERWORTH_4_E = 2.0d * StrictMath.cos(
             MathConstants.THREE_PI / 8.0d );
-    protected static final double BUTTERWORTH_4_K = 2.0d * FastMath.cos(
-            FastMath.PI / 8.0d );
-    protected static final double BUTTERWORTH_5_E = 2.0d * FastMath.cos(
-            FastMath.PI / 5.0d );
-    protected static final double BUTTERWORTH_5_K = 2.0d * FastMath.cos(
+    protected static final double BUTTERWORTH_4_K = 2.0d * StrictMath.cos(
+            StrictMath.PI / 8.0d );
+    protected static final double BUTTERWORTH_5_E = 2.0d * StrictMath.cos(
+            StrictMath.PI / 5.0d );
+    protected static final double BUTTERWORTH_5_K = 2.0d * StrictMath.cos(
             MathConstants.TWO_PI / 5.0d );
-    protected static final double BUTTERWORTH_6_E = 2.0d * FastMath.cos(
+    protected static final double BUTTERWORTH_6_E = 2.0d * StrictMath.cos(
             MathConstants.FIVE_PI / 12d );
-    protected static final double BUTTERWORTH_6_K = 2.0d * FastMath.cos(
+    protected static final double BUTTERWORTH_6_K = 2.0d * StrictMath.cos(
             MathConstants.FIVE_PI / 12d );
-    protected static final double BUTTERWORTH_6_Q = 2.0d * FastMath.cos(
+    protected static final double BUTTERWORTH_6_Q = 2.0d * StrictMath.cos(
             MathConstants.THREE_PI / 12d );
-    protected static final double BUTTERWORTH_7_E = 2.0d * FastMath.cos(
+    protected static final double BUTTERWORTH_7_E = 2.0d * StrictMath.cos(
             MathConstants.THREE_PI / 7.0d );
-    protected static final double BUTTERWORTH_7_K = 2.0d * FastMath.cos(
+    protected static final double BUTTERWORTH_7_K = 2.0d * StrictMath.cos(
             MathConstants.TWO_PI / 7.0d );
-    protected static final double BUTTERWORTH_7_Q = 2.0d * FastMath.cos(
-            FastMath.PI / 7.0d );
-    protected static final double BUTTERWORTH_8_E = 2.0d * FastMath.cos(
+    protected static final double BUTTERWORTH_7_Q = 2.0d * StrictMath.cos(
+            StrictMath.PI / 7.0d );
+    protected static final double BUTTERWORTH_8_E = 2.0d * StrictMath.cos(
             MathConstants.SEVEN_PI / 16d );
-    protected static final double BUTTERWORTH_8_K = 2.0d * FastMath.cos(
+    protected static final double BUTTERWORTH_8_K = 2.0d * StrictMath.cos(
             MathConstants.FIVE_PI / 16d );
-    protected static final double BUTTERWORTH_8_Q = 2.0d * FastMath.cos(
+    protected static final double BUTTERWORTH_8_Q = 2.0d * StrictMath.cos(
             MathConstants.THREE_PI / 16d );
-    protected static final double BUTTERWORTH_8_W = 2.0d * FastMath.cos(
-            FastMath.PI / 16d );
+    protected static final double BUTTERWORTH_8_W = 2.0d * StrictMath.cos(
+            StrictMath.PI / 16d );
     // High/Low Pass frequency, range 40 Hz to 160 Hz (100 Hz default).
     private static final double FC_HIGH_LOW_PASS_DEFAULT = 100d;
     // Define constants to define the digital domain coefficient dimensions.
@@ -900,8 +899,8 @@ public class HighLowPassFilter extends DigitalFilter {
         // including pre-warping. It includes all of the twenty four basic
         // coefficients.
         final double eqOmega = _w;
-        final double eqCos = FastMath.cos( eqOmega );
-        final double eqSin = FastMath.sin( eqOmega );
+        final double eqCos = StrictMath.cos( eqOmega );
+        final double eqSin = StrictMath.sin( eqOmega );
         final double oneMinusEqCos = ( 1.0d - eqCos );
         final double onePlusEqCos = ( 1.0d + eqCos );
 
@@ -1026,7 +1025,7 @@ public class HighLowPassFilter extends DigitalFilter {
         }
 
         // If f == 0 we have divisions by 0 and therefore NaNs. Avoid it.
-        final double fAdjusted = FastMath.max( f, MathConstants.EPSILON_SMALL );
+        final double fAdjusted = StrictMath.max( f, MathConstants.EPSILON_SMALL );
 
         // Switch from the analog to digital domain for the main calculations.
         //
