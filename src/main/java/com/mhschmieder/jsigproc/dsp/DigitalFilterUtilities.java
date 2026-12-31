@@ -31,8 +31,10 @@
 package com.mhschmieder.jsigproc.dsp;
 
 import com.mhschmieder.jcommons.lang.NumberUtilities;
-import com.mhschmieder.jmath.util.MathConstants;
-import org.apache.commons.math3.complex.Complex;
+import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
+import org.hipparchus.complex.Complex;
+
+import java.util.regex.Pattern;
 
 /**
  * General utilities for working with frequency signals in the digital domain.
@@ -41,9 +43,9 @@ import org.apache.commons.math3.complex.Complex;
  * audio sources in the sciences and in various fields of engineering, so it
  * seems appropriate to provide them in a top-level common library.
  */
-public class DigitalFilterUtilities {
+public final class DigitalFilterUtilities {
 
-    public static final String FILTER_SLOPE_UNITS = " dB/Octave"; //$NON-NLS-1$
+    public static final String FILTER_SLOPE_UNITS = " dB/Octave";
 
     public static final int BUTTERWORTH_DB_TO_FILTER_ORDER_RATIO = 6;
 
@@ -51,9 +53,16 @@ public class DigitalFilterUtilities {
 
     public static final int NUMBER_OF_POLES_PER_BIQUAD = 2;
 
+    private static final Pattern FILTER_SLOPE_UNIT_PATTERN
+            = Pattern.compile( FILTER_SLOPE_UNITS );
+
+    private DigitalFilterUtilities() {
+    }
+
     // Convert a frequency (in Hertz) to the z-Domain (digital).
-    public static Complex convertFrequencyToZDomain( final double poleFrequencyHz,
-                                                     final double samplingFrequencyHz ) {
+    public static Complex convertFrequencyToZDomain(
+            final double poleFrequencyHz,
+            final double samplingFrequencyHz ) {
         // Theta is the angle to the pole frequency, in the z-plane.
         final double poleAngleRadians = getPoleAngleRadians( poleFrequencyHz,
                                                              samplingFrequencyHz );
@@ -62,10 +71,12 @@ public class DigitalFilterUtilities {
     }
 
     // Get the angle to the pole (radians), in the z-plane.
-    public static double getPoleAngleRadians( final double poleFrequencyHz,
-                                              final double samplingFrequencyHz ) {
+    public static double getPoleAngleRadians(
+            final double poleFrequencyHz,
+            final double samplingFrequencyHz ) {
         final double frequencyRatio = poleFrequencyHz / samplingFrequencyHz;
-        return MathConstants.TWO_PI * frequencyRatio;
+        return FrequencySignalUtilities.getAngularFrequencyRadians(
+                frequencyRatio );
     }
 
     // Get the bilinear transformation given coefficients in the analog domain.
@@ -183,9 +194,10 @@ public class DigitalFilterUtilities {
     // specific biquad pole coefficients) of a linear transform, given
     // coefficients in the digital domain.
     // See http://en.wikipedia.org/wiki/Digital_biquad_filter for details.
-    public static Complex getQuadraticFactor( final Complex z,
-                                              final Complex zSquared,
-                                              final double[] digitalQuadCoefficients ) {
+    public static Complex getQuadraticFactor(
+            final Complex z,
+            final Complex zSquared,
+            final double[] digitalQuadCoefficients ) {
         // Calculate the linear transform for the given break point.
         // NOTE: Most software uses negative powers of z, but some firmware
         //  implementations (usually in C) use positive powers of z due to older
@@ -204,7 +216,8 @@ public class DigitalFilterUtilities {
 
     // Get the filter slope order to filter slope label mapping (relevant to
     // Butterworth-based filters; including Linkwitz-Riley filters).
-    public static String getButterworthFilterSlopeLabel( final short butterworthFilterSlopeOrder ) {
+    public static String getButterworthFilterSlopeLabel(
+            final short butterworthFilterSlopeOrder ) {
         final int butterworthFilterSlopeDb = getButterworthFilterSlopeDb(
                 butterworthFilterSlopeOrder );
         return getFilterSlopeLabel( butterworthFilterSlopeDb );
@@ -212,7 +225,8 @@ public class DigitalFilterUtilities {
 
     // Get the filter slope order to filter slope dB mapping (relevant to
     // Butterworth-based filters; including Linkwitz-Riley filters).
-    public static int getButterworthFilterSlopeDb( final short butterworthFilterSlopeOrder ) {
+    public static int getButterworthFilterSlopeDb(
+            final short butterworthFilterSlopeOrder ) {
         return butterworthFilterSlopeOrder
                * BUTTERWORTH_DB_TO_FILTER_ORDER_RATIO;
     }
@@ -224,7 +238,8 @@ public class DigitalFilterUtilities {
 
     // Get the filter slope label to filter slope order mapping (relevant to
     // Butterworth-based filters; including Linkwitz-Riley filters).
-    public static short getButterworthFilterSlopeOrder( final String butterworthFilterSlopeLabel ) {
+    public static short getButterworthFilterSlopeOrder(
+            final String butterworthFilterSlopeLabel ) {
         final int butterworthFilterSlopeDb = getFilterSlopeDb(
                 butterworthFilterSlopeLabel );
         return getButterworthFilterSlopeOrder( butterworthFilterSlopeDb );
@@ -232,14 +247,16 @@ public class DigitalFilterUtilities {
 
     // Get the filter slope dB to filter slope order mapping (relevant to
     // Butterworth-based filters; including Linkwitz-Riley filters).
-    public static short getButterworthFilterSlopeOrder( final int butterworthFilterSlopeDb ) {
-        return ( short ) StrictMath.floor( butterworthFilterSlopeDb
-                                         / BUTTERWORTH_DB_TO_FILTER_ORDER_RATIO );
+    public static short getButterworthFilterSlopeOrder(
+            final int butterworthFilterSlopeDb ) {
+        return ( short ) StrictMath.floor(
+                ( double ) butterworthFilterSlopeDb
+                / BUTTERWORTH_DB_TO_FILTER_ORDER_RATIO );
     }
 
     // Get the filter slope label to filter slope dB mapping (all filters).
     public static int getFilterSlopeDb( final String filterSlopeLabel ) {
-        return NumberUtilities.parseInteger( filterSlopeLabel.split(
-                FILTER_SLOPE_UNITS )[ 0 ] );
+        return NumberUtilities.parseInteger( FILTER_SLOPE_UNIT_PATTERN.split(
+                filterSlopeLabel )[ 0 ] );
     }
 }

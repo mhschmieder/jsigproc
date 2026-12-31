@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.jsigproc;
 
-import org.apache.commons.math3.complex.Complex;
+import org.hipparchus.complex.Complex;
 
 /**
  * The <code>Processing</code> interface is an interface for setting and getting

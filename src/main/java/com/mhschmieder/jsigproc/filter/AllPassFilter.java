@@ -31,10 +31,9 @@
 package com.mhschmieder.jsigproc.filter;
 
 import com.mhschmieder.jmath.util.MathConstants;
-import com.mhschmieder.jmath.util.MathUtilities;
 import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
 import com.mhschmieder.jsigproc.dsp.DigitalFilterUtilities;
-import org.apache.commons.math3.complex.Complex;
+import org.hipparchus.complex.Complex;
 
 // This class models a generic All Pass Filter (cf. Robert Bristow-Johnson's
 // BiquadFilterCoefficients.rtf for details on formulae and coefficients).
@@ -44,7 +43,7 @@ public final class AllPassFilter extends DigitalFilter {
     protected static final boolean BYPASSED_DEFAULT = true;
 
     // Center frequency, range 20Hz to 20000Hz
-    protected static final double F_DEFAULT = 100d;
+    protected static final double F_DEFAULT = 100.0d;
 
     // Bandwidth, range 1.1 to 0.1 octave
     private static final double O_DEFAULT = 1.0d;
@@ -168,7 +167,7 @@ public final class AllPassFilter extends DigitalFilter {
         final Complex z = DigitalFilterUtilities.convertFrequencyToZDomain(
                 fAdjusted,
                 samplingFrequencyHz );
-        final Complex zSquared = MathUtilities.sqrComplex( z );
+        final Complex zSquared = z.square();
 
         // Get the complex frequency variable in the s-plane.
         final Complex s = FrequencySignalUtilities.convertFrequencyToSDomain(

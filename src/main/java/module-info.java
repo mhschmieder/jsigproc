@@ -32,8 +32,8 @@ module jsigproc {
     exports com.mhschmieder.jsigproc;
     exports com.mhschmieder.jsigproc.dsp;
     exports com.mhschmieder.jsigproc.filter;
-    requires commons.math3;
     requires jcommons;
     requires jmath;
     requires jphysics;
+    requires hipparchus.core;
 }

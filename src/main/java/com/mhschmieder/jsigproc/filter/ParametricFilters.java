@@ -31,7 +31,7 @@
 package com.mhschmieder.jsigproc.filter;
 
 import com.mhschmieder.jcommons.lang.NumberUtilities;
-import org.apache.commons.math3.complex.Complex;
+import org.hipparchus.complex.Complex;
 
 public class ParametricFilters implements AcousticalFilter {
 
@@ -144,8 +144,9 @@ public class ParametricFilters implements AcousticalFilter {
         return _parametricFilters[ filterIndex ];
     }
 
-    protected final void setParametricFilter( final int filterIndex,
-                                              final ParametricFilter parametricFilter ) {
+    protected final void setParametricFilter(
+            final int filterIndex,
+            final ParametricFilter parametricFilter ) {
         _parametricFilters[ filterIndex ].setParametricFilter( parametricFilter );
     }
 
@@ -153,7 +154,8 @@ public class ParametricFilters implements AcousticalFilter {
         return _parametricFiltersBypassed;
     }
 
-    public final void setParametricFiltersBypassed( final boolean parametricFiltersBypassed ) {
+    public final void setParametricFiltersBypassed(
+            final boolean parametricFiltersBypassed ) {
         _parametricFiltersBypassed = parametricFiltersBypassed;
     }
 
@@ -240,8 +242,9 @@ public class ParametricFilters implements AcousticalFilter {
         }
     }
 
-    public final void setParametricFilterBypassed( final int filterIndex,
-                                                   final boolean parametricFilterBypassed ) {
+    public final void setParametricFilterBypassed(
+            final int filterIndex,
+            final boolean parametricFilterBypassed ) {
         _parametricFilters[ filterIndex ].setBypassed( parametricFilterBypassed );
     }
 
@@ -332,8 +335,9 @@ public class ParametricFilters implements AcousticalFilter {
     }
 
     // Pseudo-copy constructor.
-    protected final void setParametricFilters( final ParametricFilters pParametricFilters,
-                                               final boolean pIgnoreIfInactive ) {
+    protected final void setParametricFilters(
+            final ParametricFilters pParametricFilters,
+            final boolean pIgnoreIfInactive ) {
         // NOTE: If we are ignoring inactive filters, we are trying to isolate
         //  changes to an existing filter and therefore also avoid changing the
         //  status of the overall Bypassed flag for the Parametric Filters.

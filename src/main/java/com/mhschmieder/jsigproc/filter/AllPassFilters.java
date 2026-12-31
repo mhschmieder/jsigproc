@@ -31,7 +31,7 @@
 package com.mhschmieder.jsigproc.filter;
 
 import com.mhschmieder.jcommons.lang.NumberUtilities;
-import org.apache.commons.math3.complex.Complex;
+import org.hipparchus.complex.Complex;
 
 public class AllPassFilters implements AcousticalFilter {
 

@@ -31,10 +31,9 @@
 package com.mhschmieder.jsigproc.filter;
 
 import com.mhschmieder.jmath.util.MathConstants;
-import com.mhschmieder.jmath.util.MathUtilities;
 import com.mhschmieder.jphysics.acoustics.FrequencySignalUtilities;
 import com.mhschmieder.jsigproc.dsp.DigitalFilterUtilities;
-import org.apache.commons.math3.complex.Complex;
+import org.hipparchus.complex.Complex;
 
 // This class models a generic Parametric Filter (cf. Robert Bristow-Johnson's
 // BiquadFilterCoefficients.rtf for details on formulae and coefficients).
@@ -110,19 +109,26 @@ public final class ParametricFilter extends DigitalFilter {
         // TODO: Find out why the opposite convention is used here for which
         //  part is real and which part is imaginary vs.
         //  convertFrequencyToSDomain()
-        _w
-                =
-                new Complex( FrequencySignalUtilities.getAngularFrequencyRadians(
+        _w = new Complex( FrequencySignalUtilities.getAngularFrequencyRadians(
                 f ), 0.0d );
         _q = new Complex( FrequencySignalUtilities.convertBandwidthToQ( o ),
                           0.0d );
-        _g
-                = new Complex( FrequencySignalUtilities.getVoltageRatio(
+        _g = new Complex( FrequencySignalUtilities.getVoltageRatio(
                 StrictMath.abs( c ) ), 0.0d );
         _invertH = ( c < 0.0d );
 
         // Update the equation parameters any time the base values change.
         calculateEqCoefficients();
+    }
+
+    // NOTE: This is the copy constructor, and is offered in place of clone()
+    //  to guarantee that the source object is never modified by the new target
+    //  object created here.
+    public ParametricFilter( final ParametricFilter parametricFilter ) {
+        this( parametricFilter.isBypassed(),
+              parametricFilter.getF(),
+              parametricFilter.getO(),
+              parametricFilter.getC() );
     }
 
     // TODO: Enforce this method on all filters via an interface.
@@ -151,8 +157,8 @@ public final class ParametricFilter extends DigitalFilter {
         final double A2 = ( P2Q - PW ) + QW2; // E
 
         // Use cross-constructors from double to Complex as downstream
-        // algorithms need Complex numbers but we are essentially in real number
-        // space here.
+        // algorithms need Complex numbers, but we are essentially in real
+        // number space here.
         if ( !_invertH ) {
             _b0 = new Complex( B0 / A0 );
             _b1 = new Complex( B1 / A0 );
@@ -169,16 +175,6 @@ public final class ParametricFilter extends DigitalFilter {
             _a1 = new Complex( B1 / B0 );
             _a2 = new Complex( B2 / B0 );
         }
-    }
-
-    // NOTE: This is the copy constructor, and is offered in place of clone()
-    //  to guarantee that the source object is never modified by the new target
-    //  object created here.
-    public ParametricFilter( final ParametricFilter parametricFilter ) {
-        this( parametricFilter.isBypassed(),
-              parametricFilter.getF(),
-              parametricFilter.getO(),
-              parametricFilter.getC() );
     }
 
     public double getC() {
@@ -233,7 +229,7 @@ public final class ParametricFilter extends DigitalFilter {
         final Complex z = DigitalFilterUtilities.convertFrequencyToZDomain(
                 fAdjusted,
                 samplingFrequencyHz );
-        final Complex zSquared = MathUtilities.sqrComplex( z );
+        final Complex zSquared = z.square();
 
         final Complex d0 = _a0;
         final Complex d1 = _a1.divide( z );
@@ -268,7 +264,9 @@ public final class ParametricFilter extends DigitalFilter {
             // Only check for non-unity gain within a reasonable precision.
             // TODO: Review this comparison and make it a generic math utility.
             final float fuzzyC = ( float ) _c;
-            activeEqMode |= ( ( fuzzyC <= -0.001f ) || ( fuzzyC >= 0.001f ) );
+            activeEqMode = activeEqMode
+                           || ( ( fuzzyC <= -0.001f )
+                                || ( fuzzyC >= 0.001f ) );
         }
 
         return activeEqMode;
@@ -284,7 +282,7 @@ public final class ParametricFilter extends DigitalFilter {
             // precision.
             // TODO: Review this comparison and make it a generic math utility.
             final float fuzzyC = ( float ) _c;
-            eqBoostMode |= ( fuzzyC >= 0.001f );
+            eqBoostMode = eqBoostMode || ( fuzzyC >= 0.001f );
         }
 
         return eqBoostMode;

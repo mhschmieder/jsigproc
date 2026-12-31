@@ -31,9 +31,8 @@
 package com.mhschmieder.jsigproc.filter;
 
 import com.mhschmieder.jmath.util.MathConstants;
-import com.mhschmieder.jmath.util.MathUtilities;
 import com.mhschmieder.jsigproc.dsp.DigitalFilterUtilities;
-import org.apache.commons.math3.complex.Complex;
+import org.hipparchus.complex.Complex;
 
 // This class models a custom High/Low Pass Filter (cf. Robert Bristow-Johnson's
 // BiquadFilterCoefficients.rtf for details on formulae and coefficients).
@@ -42,8 +41,10 @@ public class HighLowPassFilter extends DigitalFilter {
     // Default for which High/Low Pass filter type to use.
     public static final HighLowPassFilterType FILTER_TYPE_HIGH_LOW_PASS_DEFAULT
             = HighLowPassFilterType.LOW_PASS;
+
     // High/Low Pass Filters are bypassed by default as they are never flat.
     protected static final boolean BYPASSED_DEFAULT = true;
+
     // Sub-product constants for legacy analog-derived High/Low Pass filter
     // types.
     protected static final double LOW_PASS_AA = 0.107d;
@@ -55,6 +56,7 @@ public class HighLowPassFilter extends DigitalFilter {
     protected static final double ELLIPTICAL_HIGH_PASS_AA = 0.107d;
     protected static final double ELLIPTICAL_HIGH_PASS_BB = 0.893d;
     protected static final double ELLIPTICAL_HIGH_PASS_CC = 0.9d;
+
     // Butterworth fourth through eighth order filter pole constants.
     // NOTE: These are pre-computed and cached, as it is expensive to
     //  redundantly re-derive these constants inside tight computational loops
@@ -66,38 +68,42 @@ public class HighLowPassFilter extends DigitalFilter {
     protected static final double BUTTERWORTH_5_E = 2.0d * StrictMath.cos(
             StrictMath.PI / 5.0d );
     protected static final double BUTTERWORTH_5_K = 2.0d * StrictMath.cos(
-            MathConstants.TWO_PI / 5.0d );
+            StrictMath.TAU / 5.0d );
     protected static final double BUTTERWORTH_6_E = 2.0d * StrictMath.cos(
-            MathConstants.FIVE_PI / 12d );
+            MathConstants.FIVE_PI / 12.0d );
     protected static final double BUTTERWORTH_6_K = 2.0d * StrictMath.cos(
-            MathConstants.FIVE_PI / 12d );
+            MathConstants.FIVE_PI / 12.0d );
     protected static final double BUTTERWORTH_6_Q = 2.0d * StrictMath.cos(
-            MathConstants.THREE_PI / 12d );
+            MathConstants.THREE_PI / 12.0d );
     protected static final double BUTTERWORTH_7_E = 2.0d * StrictMath.cos(
             MathConstants.THREE_PI / 7.0d );
     protected static final double BUTTERWORTH_7_K = 2.0d * StrictMath.cos(
-            MathConstants.TWO_PI / 7.0d );
+            StrictMath.TAU / 7.0d );
     protected static final double BUTTERWORTH_7_Q = 2.0d * StrictMath.cos(
             StrictMath.PI / 7.0d );
     protected static final double BUTTERWORTH_8_E = 2.0d * StrictMath.cos(
-            MathConstants.SEVEN_PI / 16d );
+            MathConstants.SEVEN_PI / 16.0d );
     protected static final double BUTTERWORTH_8_K = 2.0d * StrictMath.cos(
-            MathConstants.FIVE_PI / 16d );
+            MathConstants.FIVE_PI / 16.0d );
     protected static final double BUTTERWORTH_8_Q = 2.0d * StrictMath.cos(
-            MathConstants.THREE_PI / 16d );
+            MathConstants.THREE_PI / 16.0d );
     protected static final double BUTTERWORTH_8_W = 2.0d * StrictMath.cos(
-            StrictMath.PI / 16d );
+            StrictMath.PI / 16.0d );
+
     // High/Low Pass frequency, range 40 Hz to 160 Hz (100 Hz default).
-    private static final double FC_HIGH_LOW_PASS_DEFAULT = 100d;
+    private static final double FC_HIGH_LOW_PASS_DEFAULT = 100.0d;
+
     // Define constants to define the digital domain coefficient dimensions.
     private static final int NUMBER_OF_BIQUAD_COEFFICIENTS = 6;
     private static final int NUMBER_OF_BIQUAD_SETS = 4;
+
     // Four sets of pre-cached biquad coefficients (digital domain).
     private final double[][] _coeffs;
     private boolean _bypassed;
     private double _fc;
     private ElectronicFilterType _electronicFilterType;
     private HighLowPassFilterType _highLowPassFilterType;
+
     // Declare the angle to the pole (radians), in the z-plane.
     private double _w;
 
@@ -130,6 +136,9 @@ public class HighLowPassFilter extends DigitalFilter {
                                  final double fc,
                                  final ElectronicFilterType electronicFilterType,
                                  final HighLowPassFilterType highLowPassFilterType ) {
+        // Always call the superclass constructor first!
+        super();
+
         _bypassed = highLowPassBypassed;
         _fc = fc;
         _electronicFilterType = electronicFilterType;
@@ -142,8 +151,7 @@ public class HighLowPassFilter extends DigitalFilter {
 
         // Allocate the static array for digital domain coefficients.
         _coeffs
-                =
-                new double[ NUMBER_OF_BIQUAD_COEFFICIENTS ][ NUMBER_OF_BIQUAD_SETS ];
+                = new double[ NUMBER_OF_BIQUAD_COEFFICIENTS ][ NUMBER_OF_BIQUAD_SETS ];
 
         // Update the equation parameters any time the base values change.
         calculateEqCoefficients();
@@ -1041,7 +1049,7 @@ public class HighLowPassFilter extends DigitalFilter {
                 fAdjusted,
                 samplingFrequencyHz );
         final Complex zMinusOne = z.reciprocal();
-        final Complex zMinusTwo = MathUtilities.sqrComplex( zMinusOne );
+        final Complex zMinusTwo = zMinusOne.square();
 
         // The biquad calculation code is ported and adapted from textbook
         // examples.

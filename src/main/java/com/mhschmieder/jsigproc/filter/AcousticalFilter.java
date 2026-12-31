@@ -30,7 +30,7 @@
  */
 package com.mhschmieder.jsigproc.filter;
 
-import org.apache.commons.math3.complex.Complex;
+import org.hipparchus.complex.Complex;
 
 /**
  * The <code>AcousticalFilter</code> interface is an interface for setting and
