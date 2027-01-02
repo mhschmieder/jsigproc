@@ -63,17 +63,20 @@ public enum HighLowPassFilterType {
     LINKWITZ_RILEY_2_LOW_PASS,
     LINKWITZ_RILEY_4_LOW_PASS;
 
-    public static HighLowPassFilterType presentationValueOf( final String highLowPassFilterType,
-                                                             final boolean highPass ) {
+    public static HighLowPassFilterType presentationValueOf(
+            final String highLowPassFilterType,
+            final boolean highPass ) {
         // Cover legacy cases, as we changed terminology at some point.
         if ( highLowPassFilterType == null ) {
             return defaultValue();
         }
-        else if ( "2nd order high pass".equalsIgnoreCase( highLowPassFilterType )
+        else if ( "2nd order high pass".equalsIgnoreCase(
+                highLowPassFilterType )
                   || "highpass".equalsIgnoreCase( highLowPassFilterType ) ) {
             return SECOND_ORDER_HIGH_PASS;
         }
-        else if ( "elliptical high pass".equalsIgnoreCase( highLowPassFilterType )
+        else if ( "elliptical high pass".equalsIgnoreCase(
+                highLowPassFilterType )
                   || "ellipticalhighpass".equalsIgnoreCase(
                 highLowPassFilterType ) ) {
             return ELLIPTICAL_HIGH_PASS;
@@ -83,15 +86,15 @@ public enum HighLowPassFilterType {
             return LOW_PASS;
         }
         else if ( ( "Butterworth 6"
-                    + DigitalFilterUtilities.FILTER_SLOPE_UNITS ).equalsIgnoreCase(
-                highLowPassFilterType ) ) {
+                    + DigitalFilterUtilities.FILTER_SLOPE_UNITS )
+                          .equalsIgnoreCase( highLowPassFilterType ) ) {
             return highPass
                    ? BUTTERWORTH_1_HIGH_PASS
                    : BUTTERWORTH_1_LOW_PASS;
         }
         else if ( ( "Butterworth 12"
-                    + DigitalFilterUtilities.FILTER_SLOPE_UNITS ).equalsIgnoreCase(
-                highLowPassFilterType ) ) {
+                    + DigitalFilterUtilities.FILTER_SLOPE_UNITS )
+                          .equalsIgnoreCase( highLowPassFilterType ) ) {
             return highPass
                    ? BUTTERWORTH_2_HIGH_PASS
                    : BUTTERWORTH_2_LOW_PASS;
@@ -153,7 +156,8 @@ public enum HighLowPassFilterType {
                    : LINKWITZ_RILEY_4_LOW_PASS;
         }
         else {
-            return valueOf( highLowPassFilterType.toUpperCase( Locale.ENGLISH ) );
+            return valueOf( highLowPassFilterType.toUpperCase(
+                    Locale.forLanguageTag( "en-US" ) ) );
         }
     }
 
@@ -210,9 +214,9 @@ public enum HighLowPassFilterType {
                 return "Linkwitz-Riley 24"
                        + DigitalFilterUtilities.FILTER_SLOPE_UNITS;
             default:
-                final String errMessage = "Unexpected " + this.getClass()
-                                                              .getSimpleName()
-                                          + " " + this;
+                final String errMessage
+                        = "Unexpected " + getClass().getSimpleName()
+                          + " " + this;
                 throw new IllegalArgumentException( errMessage );
         }
     }
